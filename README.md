@@ -1,7 +1,7 @@
 # MWO_Mech_Stats_and_Info
 
 ## Application
-LMWO - Mech Info
+MWO - Mech Info
 
 ## Author
 BSFEMA (https://github.com/BSFEMA)
