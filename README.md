@@ -13,18 +13,11 @@ I created this script because I was really wanting to get a list of the mechs th
 
 I also added some basic statistics on how many of the total variants I had as well as the statistics on how many of the mechs, not counting special versions like (P),(C),(I),(S),(G),(L),(LGD),(O),(TSP),(R),(CS),etc. versions of them (e.g. "STK-WU" and "STK-WU(LGD)" count as the same mech), I had.
 
-# Versions and Requirements
-There are 2 versions:
-    
-* MWO.py - This is a terminal or command line only version.
-  * Requirements: requests
-* MWO_GUI.py - This is a GUI version using GTK 3.0.
-  * Requirements: PyGObject (gi), requests
-
-Note:  Both versions produce the same results/output.
+# Requirements
+The only requirement is "requests".
 
 # Command Line Parameters
-Both scripts *can* take 2 parameters:
+The script *can* take 2 parameters:
     
 * username - This is your email address on https://mwomercs.com/
 * password - This is the password for your account
