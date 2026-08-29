@@ -16,7 +16,7 @@ I also added some basic statistics on how many of the total variants I had as we
 # Versions and Requirements
 There are 2 versions:
     
-* MWO.py - This is a terminal or command line version only.
+* MWO.py - This is a terminal or command line only version.
   * Requirements: requests
 * MWO_GUI.py - This is a GUI version using GTK 3.0.
   * Requirements: PyGObject (gi), requests
