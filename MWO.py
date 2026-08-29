@@ -29,10 +29,13 @@ def login_and_process_mechs():
 			# GET ACCOUNT INFO
 			r = session.get('https://mwomercs.com/mech-collection/data', headers=header_info)
 			mechs = r.json()
-			# Walk through the mechs and make the "display_name" uppercasem, because "HLF-a(P)" exists...
+			# Walk through the mechs and make the "display_name" uppercasem, because "HLF-a(P)" exists.  (Thanks PGI)
 			for mech in mechs['collection']:
 				for chassis in mech['variants']:
 					mech['variants'][chassis]['display_name'] = mech['variants'][chassis]['display_name'].upper()
+			# Fix known data inconistancies  (Thanks PGI)
+			mechs['collection'][6]['variants']['3803']['name'] = mechs['collection'][6]['variants']['3803']['display_name']  # change 'fle-16-c' to 'FLE-W-C'
+			###
 			All_Mechs = {}
 			owned_mechs = {}
 			variant_classes = {}
@@ -40,6 +43,8 @@ def login_and_process_mechs():
 			for mech in mechs['collection']:
 				for variant in mech['variants']:
 					variant_classes[mech['variants'][variant]['display_name']] = mech['class']
+					# Also include non special versions
+					variant_classes[mech['variants'][variant]['display_name'].split("(")[0]] = mech['class']
 			print("All Individual Mech Variants:")
 			print("Total = " + str(mechs['totals']['total']))
 			print("Owned = " + str(mechs['totals']['owned']))
