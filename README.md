@@ -13,6 +13,10 @@ I created this script because I was really wanting to get a list of the mechs th
 
 I also added some basic statistics on how many of the total variants I had as well as the statistics on how many of the mechs, not counting special versions like (P),(C),(I),(S),(G),(L),(LGD),(O),(TSP),(R),(CS),etc. versions of them (e.g. "STK-WU" and "STK-WU(LGD)" count as the same mech), I had.
 
+# Files
+* MWO.py = Command line version.
+* MWO_GUI_Tkinter.py = GUI version using Tkinter that comes with python. The code is the same other than the GUI parts
+
 # Requirements
 The only requirement is "requests".
 
