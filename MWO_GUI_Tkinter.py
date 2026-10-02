@@ -22,6 +22,8 @@ MWO_Password = ""   # Enter your https://mwomercs.com/ password here if you don'
 
 
 def start_processing():
+    MWO_Email = username_entry.get()
+    MWO_Password = password_entry.get()
     process_btn.config(text="Processing", bg="#F44336", fg="black", disabledforeground="black", state=tk.DISABLED, font=("Courier New", 10, "bold"))
     root.update_idletasks()
     text_box.delete("1.0", tk.END)
