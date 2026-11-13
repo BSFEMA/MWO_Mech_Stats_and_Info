@@ -33,16 +33,22 @@ def start_processing():
     text_box.insert(tk.END, str("Starting!  =  " + str(start)) + "\n")
     text_box.insert(tk.END, str("========================================================") + "\n")
     #################################################################
-    scraper = requests.Session()
-    header_info = {'User-Agent': 'python-requests/2.31.0', 'Accept': '*/*', 'Connection': 'keep-alive', 'Referer': "https://mwomercs.com/"}
-    payload = {'email': MWO_Email, 'password': MWO_Password, 'return': "/profile"}
+    header_info = {'User-Agent': 'python-requests/2.31.0', 'Accept': '*/*', 'Connection': 'keep-alive', 'Referer': "https://mwomercs.com/login?return=%2Fprofile"}
     with requests.Session() as session:
         status.set("Loggin in...")
         progress_bar['value'] = 0
         root.update_idletasks()
         session.headers.update(header_info)
-        response = session.post("https://mwomercs.com/do/login", data=payload)
-        if response.status_code == 200:
+        # Get _token
+        r = session.get('https://mwomercs.com/login', headers=header_info)
+        token = str(r.content)
+        token =token.split("<input type=\"hidden\" name=\"_token\" value=\"")
+        token = token[1]
+        token = token.split("\"")
+        token = token[0]
+        payload = {'_token': token, 'return': "/profile", 'email': MWO_Email, 'password': MWO_Password}
+        r = session.post("https://mwomercs.com/login", data=payload)
+        if r.status_code == 200:
             # GET ACCOUNT INFO
             status.set("Get Account Info...")
             root.update_idletasks()
