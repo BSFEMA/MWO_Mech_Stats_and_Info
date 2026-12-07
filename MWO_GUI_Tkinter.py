@@ -87,7 +87,7 @@ def start_processing():
                         if mech['variants'][variant]['owned'] == True:
                             owned_mechs[temp_name] = [1, mech['variants'][variant]['mech_ids']]
             text_box.insert(tk.END, str("========================================================") + "\n")
-            text_box.insert(tk.END, str("Non-Special Mech Variants (P),(C),(I),(S),(G),(L),(LGD),(O),(TSP),(R),(CS),etc.:") + "\n")
+            text_box.insert(tk.END, str("Non-Special Mech Variants (P),(C),(I),(S),(G),(L),(LGD),(O),(TSP),(R),(CS),(H),etc.:") + "\n")
             root.update_idletasks()
             for mech in mechs['collection']:
                 for variant in mech['variants']:
@@ -190,6 +190,12 @@ def start_thread():
     task_thread.start()
 
 
+def select_all(event):
+    event.widget.tag_add("sel", "1.0", "end")
+    event.widget.mark_set("insert", "end")  # Optional: moves cursor to the end
+    return "break"  # Prevents default Ctrl+A behavior
+
+
 root = tk.Tk()
 # Create the main window
 root.title("MWO - Mech Info")
@@ -225,6 +231,9 @@ text_frame = tk.Frame(root)
 text_frame.grid(row=2, column=0, sticky="nsew", padx=15, pady=5)
 # Wrap set to 'none' ensures lines don't break early, forcing the horizontal scroll to trigger
 text_box = tk.Text(text_frame, wrap="none", width=80)
+# Add CTRL+A (select all) hotkey
+text_box.bind("<Control-a>", select_all)
+text_box.bind("<Control-A>", select_all)
 # Scrollbars
 v_scroll = tk.Scrollbar(text_frame, orient=tk.VERTICAL, command=text_box.yview)
 h_scroll = tk.Scrollbar(text_frame, orient=tk.HORIZONTAL, command=text_box.xview)
